@@ -1,5 +1,90 @@
 ### 为什么要成为贡献者？
 
+欢迎您来到我们的社区！UForm是阿里巴巴唯一官方向外公布的开源表单框架，功能和质量都有一定保证，拥有众多的社区使用者，参与贡献可以使得UForm变得强大，也会让更多开发者能够享受到更好的开发表单的体验，我们非常感谢任何对本项目发起Pull Request的同学。
+
 ### 我可以贡献什么？
 
+* features 新增/修改功能特性
+* unitest 新增/修改单测
+* bugfix 修复现有issue的问题
+* doc 文档改进
+* other 其他
+
 ### 如何贡献？
+
+##### 拉取仓库
+* 原始仓库：https://github.com/alibaba/uform/tree/v1
+* 目标仓库：folk到自己的github上
+
+> 注意：分支是v1
+
+##### 拉取分支
+原始分支是 alibaba/uform v1 ，拉取后的分支应该是 quirkyshop/uform/v1-feat 
+> 注意，自己的分支不能是v1, 建议v1-[feat]-[name]，[feat]是这个分支的类型，可选的有[feat][unitest][doc][bugfix][other]，[name]则是名字，自定义就好了。eg. v1-unittest-core(意为：对核心补充单测)
+
+##### 提交代码
+​
+代码风格遵循2空格，无分号，非说明请不要在代码中附带任何console相关的方法及debugger。
+开发完成后，到自己folk出来的仓库提交pull request
+![](https://intranetproxy.alipay.com/skylark/lark/0/2019/png/1716/1572248305955-f6677c14-62ca-4ff4-b8ff-63bec35c1ea9.png?x-oss-process=image/resize,w_1492)
+> 注意这里的左边目标仓库(base repository是 alibaba/uform v1) ，然后右边当前分支自己仓库的 v1-unittest-core
+
+##### PR规范
+参考文档：https://github.com/janryWang/uform/blob/v1.0.0/.github/GIT_COMMIT_SPECIFIC.md
+* PR名称：格式：<type>(<scope>): <subject> 举例：feat(core): add unit test参考
+* PR内容：列举本次改动的内容
+* PR要求：增加的feat内容，尽量做到注释清晰，相应的单测覆盖要尽可能覆盖
+* BUGFIX要求：如果修改的问题和issues相关，请在内容中附上相关的issueID。
+
+##### 审核与合并
+审核阶段会进入多review的流程，@janryWang负责审核这个改动是否合并，其他同学也会参与讨论，讨论的经过都会留存在github的PR里，钉钉群也会收到相应的通知。
+
+当看到PullRequests列表中的状态变为closed即为合并成功。
+
+##### 同步源仓库变更到folk后的仓库
+
+```shell
+# 首先在自己的分支增加一个upstream，即原仓库
+$ git remote add upstream https://github.com/alibaba/uform.git
+# 获取原仓库最新的变更
+$ git fetch upstream
+# 同步原仓库的改动到本地分支
+$ git pull upstream v1 [当前本地目标分支，不填默认就是当前分支]
+```
+
+##### 项目开发
+拉取目录到本地后，需要安装依赖，并且由于是多项目管理，互相有依赖，需要用lerna来做到
+```shell
+$ cd uform
+$ tnpm install #安装整体项目依赖
+$ tnpm run build #先跑一遍构建
+$ tnpm run bootstrap  # 安装子项目依赖
+$ tnpm run build #各自构建子项目lib
+```
+
+##### 目录结构
+* core 核心层
+* react UI层，react实现
+* validator 校验器
+* shared 公共逻辑
+* react-shared-component 通用视图组件层
+* antd/next 生态组件层
+* ...
+
+##### 开发模式
+举例说明，现在开发core，想要比较有体感的使用某个core的API
+```shell
+$ cd uform
+$ tnpm run doc:core # 查看core的demo展示，目录位于 packages/core/README.md
+```
+此时编辑 packages/core/README.md 会在 `watch` 模式下看到 `demo` 的改变，方便直观感受和修改代码
+
+> 更多开发模式请参考源码，我们在各个目录下都提供了示例 `README.md` 的 `demo` 。
+
+##### 单元测试
+举例说明，现在对core进行单测覆盖
+```shell
+$ cd uform
+$ tnpm run test:core # 会执行 packages/core/src/__test__ 下的单元测试
+```
+> 更多单测形式请参考源码，我们已在源码中提供超过200个单元测试！
