@@ -42,7 +42,7 @@
 审核阶段会进入多review的流程，@janryWang负责审核这个改动是否合并，其他同学也会参与讨论，讨论的经过都会留存在github的PR里，钉钉群也会收到相应的通知。
 
 当看到PullRequests列表中的状态变为closed即为合并成功。
-
+![](https://img.alicdn.com/tfs/TB16awRm4n1gK0jSZKPXXXvUXXa-860-114.png)
 
 ##### 同步源仓库变更到folk后的仓库
 
