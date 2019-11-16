@@ -15,6 +15,7 @@
 ##### 拉取仓库
 * 原始仓库：https://github.com/alibaba/uform/tree/v1
 * 目标仓库：folk到自己的github上
+![](https://img.alicdn.com/tfs/TB1jSCjmubviK0jSZFNXXaApXXa-1492-447.png)
 
 > 注意：分支是v1
 
@@ -26,7 +27,8 @@
 ​
 代码风格遵循2空格，无分号，非说明请不要在代码中附带任何console相关的方法及debugger。
 开发完成后，到自己folk出来的仓库提交pull request
-![](https://intranetproxy.alipay.com/skylark/lark/0/2019/png/1716/1572248305955-f6677c14-62ca-4ff4-b8ff-63bec35c1ea9.png?x-oss-process=image/resize,w_1492)
+![](https://img.alicdn.com/tfs/TB1Y_QVm8r0gK0jSZFnXXbRRXXa-1492-616.png)
+![](https://img.alicdn.com/tfs/TB1N5gRm9f2gK0jSZFPXXXsopXa-1492-281.png)
 > 注意这里的左边目标仓库(base repository是 alibaba/uform v1) ，然后右边当前分支自己仓库的 v1-unittest-core
 
 ##### PR规范
@@ -40,6 +42,7 @@
 审核阶段会进入多review的流程，@janryWang负责审核这个改动是否合并，其他同学也会参与讨论，讨论的经过都会留存在github的PR里，钉钉群也会收到相应的通知。
 
 当看到PullRequests列表中的状态变为closed即为合并成功。
+
 
 ##### 同步源仓库变更到folk后的仓库
 
