@@ -2,3 +2,6 @@
 
 ### 目录
  - [贡献教程](./UForm-Developer)
+ - @uform/core 高级开发教程
+ - @uform/react 高级开发教程
+ - @uform/react-schema-renderer 高级开发教程
